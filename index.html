@@ -1,52 +1,111 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRAA - Dashboard Principal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit - Sistema de Gestión de Rescates Animales</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <img src="assets/img/logo.png" alt="Logo del Sistema SRAA" width="100">
-        <h1>Sistema de Control de Rescate y Adopción Animal (SRAA)</h1>
-    </header>
+  <header class="ui-header">
+    <h1>Design System: Sistema de Gestión de Rescates</h1>
+    <p>Biblioteca oficial de componentes UI reutilizables en CSS3 puro</p>
+  </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar Rescate</a></li>
-            <li><a href="rescates.html">Ver Rescates</a></li>
-        </ul>
-    </nav>
+  <nav class="ui-nav" aria-label="Navegación de componentes del UI Kit">
+    <a href="#botones">1. Botones</a>
+    <a href="#alertas">2. Alertas / Badges</a>
+    <a href="#formularios">3. Formularios</a>
+    <a href="#tarjetas">4. Tarjetas</a>
+  </nav>
 
-    <main>
-        <section>
-            <h2>Bienvenido al Sistema SRAA</h2>
-            <p>Plataforma centralizada para la gestión de rescates, atención médica y adopción de animales vulnerables.</p>
-        </section>
+  <main class="ui-container">
 
-        <section>
-            <h2>Resumen del Refugio</h2>
-            <article>
-                <h3>Casos Atendidos</h3>
-                <p>Total de animales rescatados durante el período actual: <strong>45</strong></p>
-            </article>
-            <article>
-                <h3>En Tratamiento Médico</h3>
-                <p>Animales bajo cuidado veterinario activo: <strong>12</strong></p>
-            </article>
-            <article>
-                <h3>Listos para Adopción</h3>
-                <p>Animales rehabilitados buscando un hogar: <strong>18</strong></p>
-            </article>
-        </section>
-    </main>
+    <!-- 1. BOTONES -->
+    <section id="botones" class="ui-section">
+      <h2>1. Botones de Acción (.btn)</h2>
+      <div class="component-row">
+        <button type="button" class="btn btn-primary">Registrar Rescate</button>
+        <button type="button" class="btn btn-secondary">Ver Historial</button>
+        <button type="button" class="btn btn-danger">Cancelar Alerta</button>
+        <button type="button" class="btn btn-primary" disabled>Deshabilitado</button>
+      </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026 - Universidad Técnica de Manabí | Desarrollado por Kenny Moreira</p>
-        <p>Contacto: soporte@sraa.org</p>
-    </footer>
+    <!-- 2. ALERTAS / BADGES -->
+    <section id="alertas" class="ui-section">
+      <h2>2. Etiquetas de Urgencia y Estado (.badge)</h2>
+      <div class="component-row">
+        <span class="badge badge-high">Urgencia Alta - Crítico</span>
+        <span class="badge badge-medium">Urgencia Media - En revisión</span>
+        <span class="badge badge-low">Urgencia Baja - Rescatado</span>
+      </div>
+    </section>
+
+    <!-- 3. FORMULARIOS -->
+    <section id="formularios" class="ui-section">
+      <h2>3. Controles de Formulario (.form-control)</h2>
+      <form class="form-grid" action="#" method="post">
+        <div class="form-group">
+          <label for="animal-id" class="form-label">Identificador o Especie del Animal *</label>
+          <input type="text" id="animal-id" class="form-control" placeholder="Ej. Canino mestizo #042" required>
+        </div>
+
+        <div class="form-group">
+          <label for="urgencia-caso" class="form-label">Nivel de Urgencia del Caso</label>
+          <select id="urgencia-caso" class="form-control">
+            <option value="">Seleccione una prioridad...</option>
+            <option value="alta">Alta (Riesgo vital / Herido)</option>
+            <option value="media">Media (Requiere atención pronta)</option>
+            <option value="baja">Baja (Seguimiento / Adopción)</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. TARJETAS (CARDS) -->
+    <section id="tarjetas" class="ui-section">
+      <h2>4. Tarjetas de Información del Animal (.rescue-card)</h2>
+      <div class="cards-grid">
+
+        <article class="rescue-card">
+          <header class="rescue-card__header">
+            <h3 class="rescue-card__title">Caso #104 - Felino</h3>
+            <span class="badge badge-high">Urgencia Alta</span>
+          </header>
+          <div class="rescue-card__body">
+            <p class="rescue-card__meta"><strong>Sector:</strong> Av. Manabí y Calle 10 | <strong>Fecha:</strong> 09/12/2026</p>
+            <p>Felino adulto reportado con lesión en extremidad delantera. Requiere traslado inmediato a clínica veterinaria aliada.</p>
+          </div>
+          <footer class="rescue-card__footer">
+            <button type="button" class="btn btn-secondary">Ver Ficha</button>
+            <button type="button" class="btn btn-primary">Asignar Rescatista</button>
+          </footer>
+        </article>
+
+        <article class="rescue-card">
+          <header class="rescue-card__header">
+            <h3 class="rescue-card__title">Caso #105 - Canino</h3>
+            <span class="badge badge-low">Rescatado</span>
+          </header>
+          <div class="rescue-card__body">
+            <p class="rescue-card__meta"><strong>Sector:</strong> Parque Central | <strong>Fecha:</strong> 08/12/2026</p>
+            <p>Cachorro encontrado deshidratado. Estabilizado en refugio temporal y listo para iniciar proceso de adopción.</p>
+          </div>
+          <footer class="rescue-card__footer">
+            <button type="button" class="btn btn-secondary">Historial Médico</button>
+          </footer>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ui-footer">
+    <p>Sistema de Gestión de Rescates Animales &copy; 2026 - Design System UI Kit</p>
+  </footer>
 
 </body>
 </html>
