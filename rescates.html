@@ -4,68 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SRAA - Lista de Rescates</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <img src="assets/img/logo.png" alt="Logo del Sistema SRAA" width="100">
-        <h1>Sistema de Control de Rescate y Adopción Animal (SRAA)</h1>
+    <header class="app-header">
+        <svg class="app-header__logo" viewBox="0 0 64 64" width="64" height="64" aria-label="Logo SRAA" role="img" fill="#1b6b50">
+            <circle cx="18" cy="22" r="6"/>
+            <circle cx="32" cy="16" r="6.5"/>
+            <circle cx="46" cy="22" r="6"/>
+            <circle cx="12" cy="35" r="5"/>
+            <circle cx="52" cy="35" r="5"/>
+            <path d="M32 29c-9 0-16 6.5-16 14.5 0 4.5 3.5 7.5 8 7.5 2.8 0 5.3-1.2 8-1.2s5.2 1.2 8 1.2c4.5 0 8-3 8-7.5C48 35.5 41 29 32 29z"/>
+        </svg>
+        <div>
+            <h1 class="app-header__title">Sistema de Control de Rescate y Adopción Animal (SRAA)</h1>
+            <p class="app-header__subtitle">Historial y Seguimiento Clínico de Casos</p>
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar Rescate</a></li>
-            <li><a href="rescates.html">Ver Rescates</a></li>
+    <nav class="app-nav" aria-label="Navegación Principal">
+        <ul class="app-nav__list">
+            <li><a href="dashboard.html" class="app-nav__link">Dashboard</a></li>
+            <li><a href="reportar.html" class="app-nav__link">Reportar Rescate</a></li>
+            <li><a href="rescates.html" class="app-nav__link app-nav__link--active">Ver Rescates</a></li>
         </ul>
     </nav>
 
-    <main>
-        <section>
-            <h2>Listado de Casos Registrados</h2>
-            <table border="1">
-                <caption>Registro General de Animales Ingresados</caption>
-                <thead>
-                    <tr>
-                        <th>Código Caso</th>
-                        <th>Nombre / Título</th>
-                        <th>Especie</th>
-                        <th>Urgencia</th>
-                        <th>Estado de Salud</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>CASO-2026-001</td>
-                        <td>Firulais</td>
-                        <td>Perro</td>
-                        <td>Alta</td>
-                        <td>En Tratamiento</td>
-                        <td><a href="#">Ver Detalle</a></td>
-                    </tr>
-                    <tr>
-                        <td>CASO-2026-002</td>
-                        <td>Michi</td>
-                        <td>Gato</td>
-                        <td>Media</td>
-                        <td>Disponible para Adopción</td>
-                        <td><a href="#">Ver Detalle</a></td>
-                    </tr>
-                    <tr>
-                        <td>CASO-2026-003</td>
-                        <td>Iguana Central</td>
-                        <td>Fauna Silvestre</td>
-                        <td>Baja</td>
-                        <td>Liberado / Evaluado</td>
-                        <td><a href="#">Ver Detalle</a></td>
-                    </tr>
-                </tbody>
-            </table>
+    <main class="app-main">
+        <section class="app-card">
+            <h2 class="app-card__title">Listado de Casos Registrados</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <caption>Registro General de Animales Ingresados</caption>
+                    <thead>
+                        <tr>
+                            <th>Código Caso</th>
+                            <th>Nombre / Título</th>
+                            <th>Especie</th>
+                            <th>Urgencia</th>
+                            <th>Estado de Salud</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>CASO-2026-001</strong></td>
+                            <td>Firulais</td>
+                            <td>Perro</td>
+                            <td><span class="badge badge-high">Alta</span></td>
+                            <td>En Tratamiento</td>
+                            <td><a href="#" class="btn btn-secondary">Ver Detalle</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>CASO-2026-002</strong></td>
+                            <td>Michi</td>
+                            <td>Gato</td>
+                            <td><span class="badge badge-medium">Media</span></td>
+                            <td>Disponible para Adopción</td>
+                            <td><a href="#" class="btn btn-secondary">Ver Detalle</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>CASO-2026-003</strong></td>
+                            <td>Iguana Central</td>
+                            <td>Fauna Silvestre</td>
+                            <td><span class="badge badge-low">Baja</span></td>
+                            <td>Liberado / Evaluado</td>
+                            <td><a href="#" class="btn btn-secondary">Ver Detalle</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
 
-    <footer>
+    <footer class="app-footer">
         <p>&copy; 2026 - Universidad Técnica de Manabí | Desarrollado por Kenny Moreira</p>
         <p>Contacto: soporte@sraa.org</p>
     </footer>

@@ -4,46 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SRAA - Dashboard Principal</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <img src="assets/img/logo.png" alt="Logo del Sistema SRAA" width="100">
-        <h1>Sistema de Control de Rescate y Adopción Animal (SRAA)</h1>
+    <header class="app-header">
+        <svg class="app-header__logo" viewBox="0 0 64 64" width="64" height="64" aria-label="Logo SRAA" role="img" fill="#1b6b50">
+            <circle cx="18" cy="22" r="6"/>
+            <circle cx="32" cy="16" r="6.5"/>
+            <circle cx="46" cy="22" r="6"/>
+            <circle cx="12" cy="35" r="5"/>
+            <circle cx="52" cy="35" r="5"/>
+            <path d="M32 29c-9 0-16 6.5-16 14.5 0 4.5 3.5 7.5 8 7.5 2.8 0 5.3-1.2 8-1.2s5.2 1.2 8 1.2c4.5 0 8-3 8-7.5C48 35.5 41 29 32 29z"/>
+        </svg>
+        <div>
+            <h1 class="app-header__title">Sistema de Control de Rescate y Adopción Animal (SRAA)</h1>
+            <p class="app-header__subtitle">Panel Operativo y Monitoreo Institucional</p>
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar Rescate</a></li>
-            <li><a href="rescates.html">Ver Rescates</a></li>
+    <nav class="app-nav" aria-label="Navegación Principal">
+        <ul class="app-nav__list">
+            <li><a href="dashboard.html" class="app-nav__link app-nav__link--active">Dashboard</a></li>
+            <li><a href="reportar.html" class="app-nav__link">Reportar Rescate</a></li>
+            <li><a href="rescates.html" class="app-nav__link">Ver Rescates</a></li>
         </ul>
     </nav>
 
-    <main>
-        <section>
-            <h2>Bienvenido al Sistema SRAA</h2>
+    <main class="app-main">
+        <section class="app-card">
+            <h2 class="app-card__title">Bienvenido al Sistema SRAA</h2>
             <p>Plataforma centralizada para la gestión de rescates, atención médica y adopción de animales vulnerables.</p>
+            <div class="form-actions" style="margin-top: 1.25rem;">
+                <a href="reportar.html" class="btn btn-primary">+ Nuevo Reporte de Rescate</a>
+                <a href="rescates.html" class="btn btn-secondary">Consultar Casos Activos</a>
+            </div>
         </section>
 
-        <section>
-            <h2>Resumen del Refugio</h2>
-            <article>
-                <h3>Casos Atendidos</h3>
-                <p>Total de animales rescatados durante el período actual: <strong>45</strong></p>
-            </article>
-            <article>
-                <h3>En Tratamiento Médico</h3>
-                <p>Animales bajo cuidado veterinario activo: <strong>12</strong></p>
-            </article>
-            <article>
-                <h3>Listos para Adopción</h3>
-                <p>Animales rehabilitados buscando un hogar: <strong>18</strong></p>
-            </article>
+        <section class="app-card">
+            <h2 class="app-card__title">Resumen del Refugio</h2>
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <h3>Casos Atendidos</h3>
+                    <p class="stat-card__number">45</p>
+                    <p>Total de animales rescatados durante el período actual.</p>
+                </article>
+                <article class="stat-card stat-card--warning">
+                    <h3>En Tratamiento Médico</h3>
+                    <p class="stat-card__number">12</p>
+                    <p>Animales bajo cuidado veterinario activo.</p>
+                </article>
+                <article class="stat-card stat-card--success">
+                    <h3>Listos para Adopción</h3>
+                    <p class="stat-card__number">18</p>
+                    <p>Animales rehabilitados buscando un hogar.</p>
+                </article>
+            </div>
         </section>
     </main>
 
-    <footer>
+    <footer class="app-footer">
         <p>&copy; 2026 - Universidad Técnica de Manabí | Desarrollado por Kenny Moreira</p>
         <p>Contacto: soporte@sraa.org</p>
     </footer>

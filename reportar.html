@@ -4,71 +4,92 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SRAA - Reportar Rescate</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <img src="assets/img/logo.png" alt="Logo del Sistema SRAA" width="100">
-        <h1>Sistema de Control de Rescate y Adopción Animal (SRAA)</h1>
+    <header class="app-header">
+        <svg class="app-header__logo" viewBox="0 0 64 64" width="64" height="64" aria-label="Logo SRAA" role="img" fill="#1b6b50">
+            <circle cx="18" cy="22" r="6"/>
+            <circle cx="32" cy="16" r="6.5"/>
+            <circle cx="46" cy="22" r="6"/>
+            <circle cx="12" cy="35" r="5"/>
+            <circle cx="52" cy="35" r="5"/>
+            <path d="M32 29c-9 0-16 6.5-16 14.5 0 4.5 3.5 7.5 8 7.5 2.8 0 5.3-1.2 8-1.2s5.2 1.2 8 1.2c4.5 0 8-3 8-7.5C48 35.5 41 29 32 29z"/>
+        </svg>
+        <div>
+            <h1 class="app-header__title">Sistema de Control de Rescate y Adopción Animal (SRAA)</h1>
+            <p class="app-header__subtitle">Registro de Emergencias y Alertas Ciudadanas</p>
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="reportar.html">Reportar Rescate</a></li>
-            <li><a href="rescates.html">Ver Rescates</a></li>
+    <nav class="app-nav" aria-label="Navegación Principal">
+        <ul class="app-nav__list">
+            <li><a href="dashboard.html" class="app-nav__link">Dashboard</a></li>
+            <li><a href="reportar.html" class="app-nav__link app-nav__link--active">Reportar Rescate</a></li>
+            <li><a href="rescates.html" class="app-nav__link">Ver Rescates</a></li>
         </ul>
     </nav>
 
-    <main>
-        <section>
-            <h2>Formulario de Ingreso de Nuevo Rescate</h2>
+    <main class="app-main">
+        <section class="app-card">
+            <h2 class="app-card__title">Formulario de Ingreso de Nuevo Rescate</h2>
             <form action="#" method="post">
-                <fieldset>
+                <fieldset class="app-fieldset">
                     <legend>Datos del Animal y Ubicación</legend>
 
-                    <p>
-                        <label for="titulo">Título del caso / Nombre provisional:</label><br>
-                        <input type="text" id="titulo" name="titulo" required placeholder="Ej. Perro herido en Av. Central">
-                    </p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="titulo" class="form-label">Título del caso / Nombre provisional *</label>
+                            <input type="text" id="titulo" name="titulo" class="form-control" required placeholder="Ej. Perro herido en Av. Central">
+                        </div>
 
-                    <p>
-                        <label for="categoria">Categoría (Especie):</label><br>
-                        <select id="categoria" name="categoria" required>
-                            <option value="">-- Seleccione una especie --</option>
-                            <option value="perro">Perro</option>
-                            <option value="gato">Gato</option>
-                            <option value="fauna_silvestre">Fauna Silvestre</option>
-                        </select>
-                    </p>
+                        <div class="form-group">
+                            <label for="categoria" class="form-label">Categoría (Especie) *</label>
+                            <select id="categoria" name="categoria" class="form-control" required>
+                                <option value="">-- Seleccione una especie --</option>
+                                <option value="perro">Perro</option>
+                                <option value="gato">Gato</option>
+                                <option value="fauna_silvestre">Fauna Silvestre</option>
+                            </select>
+                        </div>
+                    </div>
 
-                    <p>
-                        <label>Nivel de Urgencia Médica:</label><br>
-                        <input type="radio" id="urgencia_alta" name="urgencia" value="Alta" required>
-                        <label for="urgencia_alta">Alta</label><br>
+                    <div class="form-group">
+                        <span class="form-label">Nivel de Urgencia Médica *</span>
+                        <div class="radio-group">
+                            <label class="radio-option" for="urgencia_alta">
+                                <input type="radio" id="urgencia_alta" name="urgencia" value="Alta" required>
+                                <span class="badge badge-high">Alta</span>
+                            </label>
 
-                        <input type="radio" id="urgencia_media" name="urgencia" value="Media">
-                        <label for="urgencia_media">Media</label><br>
+                            <label class="radio-option" for="urgencia_media">
+                                <input type="radio" id="urgencia_media" name="urgencia" value="Media">
+                                <span class="badge badge-medium">Media</span>
+                            </label>
 
-                        <input type="radio" id="urgencia_baja" name="urgencia" value="Baja">
-                        <label for="urgencia_baja">Baja</label>
-                    </p>
+                            <label class="radio-option" for="urgencia_baja">
+                                <input type="radio" id="urgencia_baja" name="urgencia" value="Baja">
+                                <span class="badge badge-low">Baja</span>
+                            </label>
+                        </div>
+                    </div>
 
-                    <p>
-                        <label for="descripcion">Descripción detallada del hallazgo:</label><br>
-                        <textarea id="descripcion" name="descripcion" rows="5" cols="40" required placeholder="Describa el estado de salud, lesiones visibles y ubicación exacta..."></textarea>
-                    </p>
+                    <div class="form-group">
+                        <label for="descripcion" class="form-label">Descripción detallada del hallazgo *</label>
+                        <textarea id="descripcion" name="descripcion" class="form-control" rows="5" required placeholder="Describa el estado de salud, lesiones visibles y ubicación exacta..."></textarea>
+                    </div>
 
-                    <p>
-                        <button type="submit">Guardar y Registrar Caso</button>
-                        <button type="reset">Limpiar Formulario</button>
-                    </p>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Guardar y Registrar Caso</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar Formulario</button>
+                    </div>
                 </fieldset>
             </form>
         </section>
     </main>
 
-    <footer>
+    <footer class="app-footer">
         <p>&copy; 2026 - Universidad Técnica de Manabí | Desarrollado por Kenny Moreira</p>
         <p>Contacto: soporte@sraa.org</p>
     </footer>
